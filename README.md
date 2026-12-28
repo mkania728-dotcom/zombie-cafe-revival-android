@@ -4,7 +4,11 @@
 
 Android maintenance, balancing, and bug-fixing for the old Capcom game *Zombie Cafe*.
 
-[Download v1.1.0](https://github.com/dark-chocolate-enjoyer/zombie-cafe-revival-android/releases/tag/v1.1.0)
+This is a fork of [dark-chocolate-enjoyer's Zombie Cafe Revival](https://github.com/dark-chocolate-enjoyer/zombie-cafe-revival-android) that adds **experimental friend play** for the Japanese version (in English): friend codes and café sharing with no server to set up. It is on the [`friend-play` branch](https://github.com/mkania728-dotcom/zombie-cafe-revival-android/tree/friend-play/jp/friends) as source only, with no APK to download. Visiting a friend's café has not yet been tried with two players.
+
+The downloads below are the original project's releases and do not include friend play.
+
+[Download v1.1.0 (English)](https://github.com/dark-chocolate-enjoyer/zombie-cafe-revival-android/releases/tag/v1.1.0)
 
 For the JP version, check out [Zombie Cafe JP](https://github.com/dark-chocolate-enjoyer/zombie-cafe-revival-jp).
 
@@ -14,7 +18,7 @@ How it was made: [AI workflow](https://dark-chocolate-enjoyer.github.io/zombie-c
 
 This project is continuing from Airyzz's work to revive an old mobile game developed by Capcom called *Zombie Cafe*.
 
-The latest version v1.1 supports repaired audio behaviour, a compatbility fix to allow the game to run on newer androids, and a complete balance overhaul with almost every dish and character rebalanced to support a less grindy, more interesting progression of the game.
+The latest version v1.1 supports repaired audio behaviour, a compatibility fix for phones that support 32-bit apps, and a complete balance overhaul with almost every dish and character rebalanced to support a less grindy, more interesting progression of the game.
 
 The work is based on inspection of the game's native ARM code, Smali application layer, packed binary data, and assets. 
 
@@ -33,6 +37,8 @@ Download: [v1.1.0 release page](https://github.com/dark-chocolate-enjoyer/zombie
 
 | Path | Contents |
 | --- | --- |
+| `jp/` | Japanese version: English translation, stability fixes, offline mode, and balance tooling |
+| `records/` | Change log, decisions, and version history |
 | `src/` | Decoded Android application, native libraries, assets, Smali, and game data |
 | `tool/` | Binary codecs, resource tooling, localization helpers, and patch scripts |
 | `docs/` | Compatibility investigations, balance records, release notes, and implementation reports |
@@ -52,4 +58,4 @@ Compatibility builds must include the repaired `libZombieCafeAndroid.so`; backgr
 
 ## Project history
 
-The initial reverse-engineering and Android build foundation came from [Airyzz's Zombie Cafe Revival](https://github.com/Airyzz/zombie-cafe-revival). This repository is the independently maintained continuation containing the balance releases, Android compatibility work, music repair, localization tooling, and current documentation described above.
+The initial reverse-engineering and Android build foundation came from [Airyzz's Zombie Cafe Revival](https://github.com/Airyzz/zombie-cafe-revival). [dark-chocolate-enjoyer's repository](https://github.com/dark-chocolate-enjoyer/zombie-cafe-revival-android), which this one is forked from, is the independently maintained continuation containing the balance releases, Android compatibility work, music repair, localization tooling, and current documentation described above.

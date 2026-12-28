@@ -217,3 +217,8 @@ inline menu below 64rem; slightly tighter type and spacing. Checked at 1920, 144
 **2026-10-15 · L-28 · AI workflow page: memory section shortened — Owner + Claude Code (Opus 5.5)**
 Ask: "How the repo keeps its memory" says too much; tighten it. Did: three paragraphs (215 words) → two (95): blank memory →
 memory in the repo → fresh sessions; hooks for steps that can't be skipped. Published on the owner's go.
+
+**2026-12-28 · Fork front page — Michael (fork owner) + Claude**
+Ask: update the main description and make sure the links are correct.
+Did: README now says this is a fork, links the `friend-play` branch, labels downloads as the original project's, adds `jp/` and `records/` to the map, and describes compatibility as 32-bit support (D-16).
+
