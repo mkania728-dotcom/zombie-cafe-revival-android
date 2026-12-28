@@ -217,3 +217,10 @@ inline menu below 64rem; slightly tighter type and spacing. Checked at 1920, 144
 **2026-10-15 · L-28 · AI workflow page: memory section shortened — Owner + Claude Code (Opus 5.5)**
 Ask: "How the repo keeps its memory" says too much; tighten it. Did: three paragraphs (215 words) → two (95): blank memory →
 memory in the repo → fresh sessions; hooks for steps that can't be skipped. Published on the owner's go.
+
+**2026-12-28 · Friend play on a fork (branch `friend-play`) — Michael (fork owner) + Claude**
+Ask: stop the offline crashes and let friends visit and raid each other with no server to run.
+Did: `jp/friends/` patches on top of public v0.1: sound-release freeze, local toxin purchases, invite crash, friend codes and
+encrypted café sharing over public MQTT relays, raidable random café. Kept apart from `jp/english/build.py`.
+Result: BlueStacks play-test: loading and raiding a café copy worked.
+Open: confirm the relay round trip and a two-player visit; 5% cash transfer and other raid features not built.
