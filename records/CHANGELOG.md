@@ -220,7 +220,7 @@ memory in the repo → fresh sessions; hooks for steps that can't be skipped. Pu
 
 **2026-12-28 · Friend play on a fork (branch `friend-play`) — Michael (fork owner) + Claude**
 Ask: stop the offline crashes and let friends visit and raid each other with no server to run.
-Did: `jp/friends/` patches on top of public v0.1: sound-release freeze, local toxin purchases, invite crash, friend codes and
+Did: `jp/friends/` patches on top of public v0.1: sound-release freeze, toxin shop crash fix, invite crash, friend codes and
 encrypted café sharing over public MQTT relays, raidable random café. Kept apart from `jp/english/build.py`.
 Result: BlueStacks play-test: loading and raiding a café copy worked.
 Open: confirm the relay round trip and a two-player visit; 5% cash transfer and other raid features not built.
@@ -230,3 +230,16 @@ Ask: release the build, as a patch. Did: patcher (no game APK) published as an e
 Result: patcher output matches the BlueStacks-installed build file for file (signature files aside).
 Open: two-player visit untested; Patch.bat not yet run on Windows.
 
+**2026-12-28 · Backup and restore buttons — Michael (fork owner) + Claude**
+Ask: an easier way to move a save to another device. Did: `Backup.java`, two Friends menu items, startup hook.
+Result: APK builds; backup/stage/apply tests pass off-device. Open: untried on a device; patcher zip predates this; not committed.
+
+
+**2026-12-28 · No free Toxins in the public build — Michael (fork owner) + Claude**
+Ask: only the owner gets free Toxins. Did: `FreeToxin` now shows "not available"; owner's APK unchanged; patcher rebuilt.
+Result: patcher output matches the public build. Open: untried on a device; old release asset still to be replaced; not committed.
+
+**2026-12-28 · Slower café rating — Michael (fork owner) + Claude**
+Ask: make the rating harder to raise, in both builds. Did: gain per customer 0.005 → 0.0025, one checked 4-byte edit of
+`constants.bin.mid` made at build time (a fork-only exception to the no-repack habit in D-08); loss unchanged.
+Result: both APKs and the patcher rebuilt and checked. Open: untried on a device; release asset to be replaced; not committed.

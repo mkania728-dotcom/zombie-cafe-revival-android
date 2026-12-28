@@ -127,6 +127,8 @@ public final class Friends {
         items.add("My friend code");
         items.add("Change my name");
         items.add("Share my cafe now");
+        items.add("Back up my game");
+        items.add("Restore a backup");
         if (!l.isEmpty()) items.add("Remove a friend");
         new AlertDialog.Builder(activity).setTitle("Friends")
                 .setItems(items.toArray(new String[0]), new DialogInterface.OnClickListener() {
@@ -137,6 +139,8 @@ public final class Friends {
                         else if (s.startsWith("My")) showCode();
                         else if (s.startsWith("Change")) rename();
                         else if (s.startsWith("Share")) shareNow();
+                        else if (s.startsWith("Back")) Backup.backup(activity);
+                        else if (s.startsWith("Restore")) Backup.restore(activity);
                         else remove();
                     }
                 }).setNegativeButton("Close", null).show();

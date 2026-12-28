@@ -6,8 +6,9 @@ This is separate from `jp/english/build.py`, which builds v0.1.
 
 ## What changes
 - Fixes the freeze when a sound effect is released
-- Toxin purchases are granted locally instead of crashing
+- Tapping a Toxin pack says purchases are not available instead of crashing
 - Removes the Facebook invite entries that crash
+- Cafe rating rises half as fast (0.25% per customer served instead of 0.5%)
 - Friends button: friend codes, friends list, encrypted cafe sharing over free public MQTT relays
 - The random cafe on the map loads the chosen friend's cafe, with raiding enabled (closed cafes too)
 
@@ -28,4 +29,8 @@ Anyone who has your friend code can read or overwrite your shared cafe, and publ
 ## Patcher release
 `patcher/Patch.java` applies these changes to the v0.1 APK on a PC with only Java (it runs the bundled
 apktool and apksig). `patcher/make_data.py` makes its `lib.delta` and `classes2.dex`.
+
+## Backup and restore
+Friends menu: **Back up my game** writes the save to one zip through the system file picker; **Restore a backup**
+loads it on another device and applies it at the next start. Not yet tried on a device.
 

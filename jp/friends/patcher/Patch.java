@@ -34,6 +34,7 @@ public class Patch {
         patchFiles(tree.resolve("smali"), new String(resource("smali.patch"), "UTF-8"));
         Path lib = tree.resolve("lib/armeabi/libZombieCafeAndroid.so");
         Files.write(lib, apply(Files.readAllBytes(lib), resource("lib.delta")));
+        slowerRating(tree.resolve("assets/data/constants.bin.mid"));
         run("-jar", apktool, "b", "-f", "-o", rebuilt.getPath(), tree.toString());
 
         try (ZipFile in = new ZipFile(rebuilt);
@@ -56,6 +57,15 @@ public class Patch {
             files.sorted(Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
         }
         System.out.println("Done: " + args[2]);
+    }
+
+    /** Cafe rating gain per customer served: 0.005 becomes 0.0025. */
+    static void slowerRating(Path file) throws IOException {
+        byte[] c = Files.readAllBytes(file);
+        byte[] old = {0x0a, (byte) 0xd7, (byte) 0xa3, 0x3b};
+        if (!Arrays.equals(Arrays.copyOfRange(c, 1073, 1077), old)) throw new IOException("unexpected rating value");
+        c[1075] = 0x23;
+        Files.write(file, c);
     }
 
     static void run(String... args) throws Exception {

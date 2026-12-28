@@ -28,6 +28,13 @@ with tempfile.TemporaryDirectory() as tmp:
         data[off:off + len(new)] = new
     so.write_bytes(data)
 
+    # Slower cafe rating: the gain per customer served goes from 0.005 to 0.0025 (the loss is unchanged).
+    consts = t / 'orig/assets/data/constants.bin.mid'
+    c = bytearray(consts.read_bytes())
+    assert c[1073:1077] == bytes.fromhex('0ad7a33b'), 'unexpected rating value'
+    c[1073:1077] = bytes.fromhex('0ad7233b')
+    consts.write_bytes(c)
+
     (t / 'classes').mkdir()
     run('javac', '--release', '8', '-cp', android, '-d', t / 'classes', *glob.glob(str(here / 'java/com/zc/friends/*.java')))
     run('dalvik-exchange', '--dex', '--min-sdk-version=24', f'--output={t / "classes2.dex"}', t / 'classes')

@@ -19,7 +19,7 @@ def delta(old,new,K=16):
         while t+n<len(new) and s+n<len(old) and old[s+n]==new[t+n]: n+=1
         flush(); out.extend(b'C'+struct.pack('>ii',s,n)); i=t+n
     flush(); return bytes(out),total
-for name,f in (('lib/armeabi/libZombieCafeAndroid.so','lib.delta')):
+for name,f in (('lib/armeabi/libZombieCafeAndroid.so','lib.delta'),):
     d,t=delta(a.read(name),b.read(name)); open(D+f,'wb').write(d); print(name,'delta',len(d),'new bytes',t)
 open(D+'classes2.dex','wb').write(b.read('classes2.dex'))
 # also copy ../smali.patch into data_dir before packing patcher.jar
