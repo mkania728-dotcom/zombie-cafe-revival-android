@@ -224,3 +224,9 @@ Did: `jp/friends/` patches on top of public v0.1: sound-release freeze, local to
 encrypted café sharing over public MQTT relays, raidable random café. Kept apart from `jp/english/build.py`.
 Result: BlueStacks play-test: loading and raiding a café copy worked.
 Open: confirm the relay round trip and a two-player visit; 5% cash transfer and other raid features not built.
+
+**2026-12-28 · Friend-play patcher pre-release — Michael (fork owner) + Claude**
+Ask: release the build, as a patch. Did: patcher (no game APK) published as an experimental pre-release on the fork.
+Result: patcher output matches the BlueStacks-installed build file for file (signature files aside).
+Open: two-player visit untested; Patch.bat not yet run on Windows.
+

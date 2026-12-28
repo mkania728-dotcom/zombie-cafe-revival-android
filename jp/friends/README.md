@@ -24,3 +24,8 @@ This is separate from `jp/english/build.py`, which builds v0.1.
 Loading and raiding a café copy worked in a BlueStacks play-test. Visiting through the online relay
 is still being tested, and a two-player visit has not been tried. The 5% money transfer and other raid features are not built yet.
 Anyone who has your friend code can read or overwrite your shared cafe, and public relays may drop it.
+
+## Patcher release
+`patcher/Patch.java` applies these changes to the v0.1 APK on a PC with only Java (it runs the bundled
+apktool and apksig). `patcher/make_data.py` makes its `lib.delta` and `classes2.dex`.
+
